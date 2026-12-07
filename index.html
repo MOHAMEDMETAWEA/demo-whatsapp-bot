@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوت حجز مواعيد — ديمو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --page:#f7f3ec; --card:#fffdfa; --ink:#1b1f23; --ink2:#5b636b;
+    --hairline:#e6ded2; --green:#075e54; --green2:#128c7e; --chatbg:#efe7dd;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--page); color:var(--ink);
+    font-family:'Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;
+    line-height:1.7; -webkit-text-size-adjust:100%;
+  }
+  main{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+  .hero{margin:0 0 22px}
+  h1{font-size:clamp(24px,5.2vw,34px);line-height:1.25;margin:0 0 6px;letter-spacing:-0.2px}
+  .sub{margin:0 0 14px;color:var(--green);font-weight:600;font-size:15px}
+  .intro{margin:0;color:var(--ink2);font-size:15.5px;max-width:60ch}
+  h2{font-size:17px;margin:0 0 12px;color:var(--ink)}
+  section{margin:0 0 26px}
+  .panel{background:var(--card);border:1px solid var(--hairline);border-radius:16px;padding:14px}
+
+  .demo-phone{margin-inline:auto;border:1px solid var(--hairline);border-radius:18px;overflow:hidden;max-width:420px;background:var(--chatbg);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .demo-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--green);color:#fff}
+  .demo-avatar{width:34px;height:34px;border-radius:50%;background:var(--green2);display:grid;place-items:center;font-weight:700;flex:0 0 auto}
+  .demo-head strong{display:block;font-size:15px;line-height:1.2}
+  .demo-head small{font-size:12px;opacity:.8}
+  .demo-chat{height:340px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .demo-row{display:flex}
+  .demo-bot{justify-content:flex-start}
+  .demo-user{justify-content:flex-end}
+  .demo-bubble{max-width:82%;padding:8px 11px;border-radius:12px;background:#fff;color:#111b21;font-size:14px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-wrap;word-break:break-word}
+  .demo-user .demo-bubble{background:#dcf8c6}
+  .demo-bubble-summary{border-inline-start:3px solid var(--green2)}
+  .demo-typing{color:#667781;font-style:italic}
+  .demo-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0;background:var(--chatbg)}
+  .demo-chip{border:1px solid var(--green2);background:#fff;color:var(--green);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+  .demo-chip:active{background:#eaf6f3}
+  .demo-input{display:flex;gap:8px;padding:10px 12px 12px;background:var(--chatbg)}
+  .demo-input input{flex:1;min-width:0;border:1px solid var(--hairline);border-radius:999px;padding:10px 14px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
+  .demo-send{border:0;border-radius:999px;padding:10px 16px;background:var(--green2);color:#fff;font-size:14px;font-family:inherit;cursor:pointer}
+  .demo-foot{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:10px 0 0;font-size:13px;color:var(--ink2);line-height:1.7;text-align:start}
+  .demo-reset{align-self:flex-start;border:0;background:none;color:var(--green);text-decoration:none;font-weight:600;cursor:pointer;font-family:inherit;font-size:13px;padding:0}
+
+  .facts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .facts li{background:var(--card);border:1px solid var(--hairline);border-radius:14px;padding:12px 14px}
+  .facts strong{display:block;font-size:14.5px;margin-bottom:2px}
+  .facts span{color:var(--ink2);font-size:14px}
+  .callout{margin-top:12px;background:#fff8e6;border:1px solid #f0dfae;border-radius:14px;padding:12px 14px}
+  .callout strong{display:block;font-size:14.5px;margin-bottom:2px}
+  .callout p{margin:0;color:#6b5a2a;font-size:14px}
+  .closing{margin:0;color:var(--ink2);font-size:13px;text-align:center}
+
+  @media (min-width:768px){
+    .demo-chat{height:400px}
+    .demo-phone{max-width:520px}
+  }
+  @media (max-width:360px){
+    main{padding:20px 12px 40px}
+    .demo-chat{height:320px}
+    .demo-chip{font-size:12px;padding:6px 10px}
+    .demo-input input,.demo-send{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>بوت حجز مواعيد</h1>
+    <p class="sub">ديمو شغال — جرّبه دلوقتي</p>
+    <p class="intro">ده شكل المحادثة اللي عميلك هيشوفها على واتساب: البوت بيرد، بيحجز الموعد، وبيسلّم لحد من الفريق لما المحادثة تحتاج حد بيفهم.</p>
+  </header>
+
+  <section>
+    <h2>جرّبه</h2>
+    <div class="demo-phone">
+      <div class="demo-head">
+        <span class="demo-avatar">س</span>
+        <span>
+          <strong>عيادة سمايل</strong>
+          <small>بيرد دلوقتي</small>
+        </span>
+      </div>
+      <div class="demo-chat" id="chat" aria-live="polite"></div>
+      <div class="demo-chips" id="chips"></div>
+      <div class="demo-input">
+        <input type="text" id="draft" placeholder="اكتب رسالتك…" aria-label="اكتب رسالتك" autocomplete="off">
+        <button type="button" class="demo-send" id="send">إرسال</button>
+      </div>
+    </div>
+    <div class="demo-foot">
+      <span>دوس على أي زرار أو اكتب زي العميل بالظبط.</span>
+      <button type="button" class="demo-reset" id="reset">جرّب من الأول</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>اللي بيحصل جوه</h2>
+    <ul class="facts">
+      <li><strong>بيرد على طول</strong><span>24 ساعة، ولو العميل سأل في نص الليل بياخد رد.</span></li>
+      <li><strong>بيحجز ويسجّل</strong><span>اسم الخدمة واليوم والساعة، وبتبانلك في لوحة بسيطة.</span></li>
+      <li><strong>بيسلّم لحد</strong><span>أول ما العميل يطلب حد من الفريق، المحادثة بتتحوّل له بنفس السياق.</span></li>
+    </ul>
+    <div class="callout">
+      <strong>الأسعار والمواعيد</strong>
+      <p>الأسعار والمواعيد اللي فوق ديمو مش حقيقية. بتحط إنت أسعارك ومواعيدك قبل التشغيل.</p>
+    </div>
+  </section>
+
+  <p class="closing">ديمو تجريبي. مش بيتبعت منه رسايل حقيقية ومش بيحفظ بيانات.</p>
+</main>
+
+<script>
+(function(){
+  var START_CHIPS = ['عايز أحجز موعد','بكام الكشف؟','مفتوح لحد امتى؟','عايز أكلم حد'];
+  var SERVICES = ['كشف واستشارة','تنظيف جير','حشو / ألم','تبييض'];
+  var DAYS = ['النهاردة','بكرة','الأسبوع الجاي'];
+  var TIMES = ['11 الصبح','2 الضهر','6 بالليل'];
+
+  var chat = document.getElementById('chat');
+  var chipsEl = document.getElementById('chips');
+  var draftEl = document.getElementById('draft');
+  var sendEl = document.getElementById('send');
+  var resetEl = document.getElementById('reset');
+
+  var msgs, chips, step, booking, typing, timer;
+
+  function clean(s){
+    return s.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ـ/g,'').trim();
+  }
+
+  function render(){
+    chat.innerHTML = '';
+    msgs.forEach(function(m){
+      var row = document.createElement('div');
+      row.className = 'demo-row ' + (m.from === 'bot' ? 'demo-bot' : 'demo-user');
+      var b = document.createElement('div');
+      b.className = 'demo-bubble' + (m.summary ? ' demo-bubble-summary' : '');
+      b.textContent = m.text;
+      row.appendChild(b);
+      chat.appendChild(row);
+    });
+    if (typing){
+      var r = document.createElement('div');
+      r.className = 'demo-row demo-bot';
+      var t = document.createElement('div');
+      t.className = 'demo-bubble demo-typing';
+      t.textContent = 'بيكتب…';
+      r.appendChild(t);
+      chat.appendChild(r);
+    }
+    chipsEl.innerHTML = '';
+    chips.forEach(function(c){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'demo-chip';
+      btn.textContent = c;
+      btn.addEventListener('click', function(){ handle(c); });
+      chipsEl.appendChild(btn);
+    });
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function push(from, text, summary){
+    msgs.push({ from: from, text: text, summary: !!summary });
+  }
+
+  function botSay(text, nextChips, summary){
+    typing = true;
+    chips = [];
+    render();
+    timer = setTimeout(function(){
+      typing = false;
+      push('bot', text, summary);
+      chips = nextChips || [];
+      render();
+    }, 600);
+  }
+
+  function reset(){
+    if (timer) clearTimeout(timer);
+    typing = false;
+    msgs = [{ from:'bot', text:'من الأول 👋\nتحب أحجزلك موعد؟' }];
+    chips = START_CHIPS.slice();
+    step = 'idle';
+    booking = {};
+    draftEl.value = '';
+    render();
+  }
+
+  function handle(raw){
+    var text = (raw || '').trim();
+    if (!text || typing) return;
+    push('user', text);
+    draftEl.value = '';
+    chips = [];
+    render();
+    var t = clean(text);
+
+    if (step === 'service'){ booking.service = text; step = 'day'; botSay('تمام. تحب يوم إيه؟', DAYS); return; }
+    if (step === 'day'){ booking.day = text; step = 'time'; botSay('والساعة كام؟', TIMES); return; }
+    if (step === 'time'){
+      booking.time = text;
+      step = 'done';
+      botSay('تم يا فندم ✅\nحجزتلك: ' + booking.service + '\nاليوم: ' + booking.day + ' — الساعة: ' + booking.time + '\n\nهيوصلك تأكيد قبل الميعاد. لو عايز تغيّر الميعاد اكتب "تغيير".',
+        ['تغيير الميعاد','عايز أكلم حد','شكراً'], true);
+      return;
+    }
+    if (/(موظف|اكلم حد|أكلم حد|بني ادم|انسان|شكوى|مدير|مسؤول)/.test(t)){
+      botSay('تمام، هحوّلك لواحد من فريق الاستقبال 🙋\nهو اللي هيكمّل معاك من هنا، ومش هتحتاج تعيد الكلام تاني.', ['رجعني للبوت']);
+      return;
+    }
+    if (/(رجعني|البوت|بوت)/.test(t)){ botSay('رجعنا. تحب أحجزلك موعد؟', START_CHIPS); return; }
+    if (/(بكام|سعر|تكلفة|اسعار|كشف)/.test(t)){
+      botSay('الكشف 200 جنيه، ومحدش بيدفع حاجة قبل ما يعرف السعر.\nالتنظيف 900، الحشو من 700، التبييض 3,500.\nتحب أحجزلك؟', ['عايز أحجز موعد','عايز أكلم حد']);
+      return;
+    }
+    if (/(مفتوح|مواعيد|امتي|بفتح|بتقفل)/.test(t)){
+      botSay('مفتوح من 10 الصبح لـ 10 بالليل طول الأسبوع، الجمعة إجازة.\nتحب أحجزلك؟', ['عايز أحجز موعد','بكرة']);
+      return;
+    }
+    if (/(فين|عنوان|مكان|لوكيشن)/.test(t)){
+      botSay('العيادة في شارع 9، المعادي، الدور التاني فوق الصيدلية.\nالرابط: maps.google.com (ديمو)', ['عايز أحجز موعد','مفتوح لحد امتى؟']);
+      return;
+    }
+    if (/(تغيير|اغير|أغير|الغاء|ألغي)/.test(t)){
+      step = 'service'; booking = {};
+      botSay('ماشي، نغيّر. تحب تحجز إيه؟', SERVICES);
+      return;
+    }
+    if (/(احجز|حجز|موعد|ميعاد|عايز|محتاج)/.test(t)){
+      step = 'service';
+      botSay('تحب تحجز إيه؟', SERVICES);
+      return;
+    }
+    if (/(شكرا|تمام|ماشي|اوك)/.test(t)){
+      botSay('العفو 🙏 لو احتجت أي حاجة أنا موجود 24 ساعة.', ['عايز أحجز موعد','عايز أكلم حد']);
+      return;
+    }
+    botSay('معلش مفهمتش قصدك. تحب أحجزلك موعد؟', START_CHIPS);
+  }
+
+  sendEl.addEventListener('click', function(){ handle(draftEl.value); });
+  draftEl.addEventListener('keydown', function(e){ if (e.key === 'Enter') handle(draftEl.value); });
+  resetEl.addEventListener('click', reset);
+
+  msgs = [{ from:'bot', text:'أهلاً بيك في عيادة سمايل 👋\nتحب أحجزلك موعد؟' }];
+  chips = START_CHIPS.slice();
+  step = 'idle';
+  booking = {};
+  typing = false;
+  render();
+})();
+</script>
+</body>
+</html>
